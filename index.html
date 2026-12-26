@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f2ec">
+  <meta name="description" content="Shopify ecommerce design, development and store management for ambitious brands.">
+  <title>KB | Top Rated Shopify Developer and VA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" type="image/png" href="./Minimal White Five-Petal Flower Logo - Copy.png">
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f4f2ec;
+      --ink: #20231f;
+      --muted: #777b72;
+      --line: #d9d8cf;
+      --orange: #e7653c;
+      --green: #c9d8c1;
+      --blue: #d8e2e5;
+      --white: #fffefa;
+      --mono: "DM Mono", monospace;
+      --sans: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html {
+      scroll-behavior: smooth
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased
+    }
+
+
+    a {
+      color: inherit;
+      text-decoration: none
+    }
+
+    button {
+      font: inherit
+    }
+
+    .shell {
+      width: min(1200px, calc(100% - 64px));
+      margin: auto
+    }
+
+    .topbar {
+      height: 76px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .statement-aside a svg{
+      color: var(--white);
+      height: 24px;
+      width: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font: 600 14px var(--display);
+      letter-spacing: -.04em
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      background: var(--ink);
+      color: var(--paper);
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      font: 500 11px var(--mono);
+      letter-spacing: -.08em
+    }
+
+    span.brand-mark img{
+      height: 25px;
+   
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 12px;
+      color: #5d625a
+    }
+
+    .nav a:hover {
+      color: var(--orange)
+    }
+
+    .nav-cta {
+      border: 1px solid var(--ink);
+      padding: 11px 16px;
+      border-radius: 30px;
+      color: var(--ink) !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-cta:hover {
+      background: var(--ink);
+      color: var(--paper) !important
+    }
+
+    .hero {
+      padding: 90px 0 62px;
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 50px;
+      align-items: end
+    }
+
+    .eyebrow,
+    .kicker {
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      color: var(--muted)
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    h1 {
+      font: 500 clamp(48px, 7.2vw, 94px)/.98 var(--display);
+      letter-spacing: -.075em;
+      max-width: 850px;
+      margin: 28px 0 24px
+    }
+
+    h1 em {
+      font-style: normal;
+      color: var(--orange)
+    }
+
+    .hero-copy {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #62675f;
+      max-width: 560px
+    }
+
+    .hero-side {
+      border-left: 1px solid var(--line);
+      padding: 5px 0 5px 24px
+    }
+
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #596458
+    }
+
+    .pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6f9865;
+      box-shadow: 0 0 0 4px #6f98651c;
+      animation: pulse 1.4s infinite
+    }
+
+    .hero-side p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 16px 0 0
+    }
+
+    .coming {
+      margin-top: 25px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 12px;
+      border: 1px solid #e4b8a8;
+      border-radius: 4px;
+      color: #b64d2d;
+      background: #f9e9e2;
+      font: 10px var(--mono);
+      letter-spacing: .08em;
+      text-transform: uppercase
+    }
+
+    .blink {
+      width: 6px;
+      height: 6px;
+      background: var(--orange);
+      border-radius: 50%;
+      animation: blink .85s steps(2, start) infinite
+    }
+
+    @keyframes blink {
+      to {
+        visibility: hidden
+      }
+    }
+
+    @keyframes pulse {
+      50% {
+        box-shadow: 0 0 0 7px #6f98650b
+      }
+    }
+
+    .section-intro {
+      border-top: 1px solid var(--line);
+      padding: 22px 0 18px;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: center
+    }
+
+    .section-intro p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted)
+    }
+
+    .section-intro .kicker {
+      color: var(--ink)
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 88px
+    }
+
+    .service {
+      min-height: 360px;
+      padding: 25px 25px 22px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform .35s, border-color .35s
+    }
+
+    .service:hover {
+      transform: translateY(-5px);
+      border-color: #a8aaa0
+    }
+
+    .service:nth-child(1) {
+      background: #e8e9df
+    }
+
+    .service:nth-child(2) {
+      background: #e6ecec
+    }
+
+    .service:nth-child(3) {
+      background: #ece4db
+    }
+
+    .service-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center
+    }
+
+    .number {
+      font: 11px var(--mono);
+      color: #73776f
+    }
+
+    .service-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid #b8bcb1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center
+    }
+
+    .service-icon svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.5
+    }
+
+    .service h2 {
+      font: 600 31px/.98 var(--display);
+      letter-spacing: -.06em;
+      margin: 55px 0 14px;
+      max-width: 240px
+    }
+
+    .service>p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: #62675f;
+      max-width: 300px;
+      margin: 0
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 22px
+    }
+
+    .tags span {
+      font: 10px var(--mono);
+      padding: 7px 9px;
+      border: 1px solid #c7c9bf;
+      border-radius: 30px;
+      color: #5e635b
+    }
+
+    .service-foot {
+      margin-top: auto;
+      padding-top: 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font: 11px var(--mono);
+      text-transform: uppercase;
+      letter-spacing: .04em
+    }
+
+    .arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      transition: transform .25s
+    }
+
+    .service:hover .arrow {
+      transform: rotate(45deg)
+    }
+
+    .statement {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 68px 7%;
+      border-radius: 5px;
+      margin-bottom: 88px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 55px;
+      align-items: end
+    }
+
+    .statement .kicker {
+      color: #a7aaa0
+    }
+
+    .statement h2 {
+      font: 500 clamp(32px, 4.5vw, 55px)/1.05 var(--display);
+      letter-spacing: -.065em;
+      margin: 22px 0 0;
+      max-width: 760px
+    }
+
+    .statement h2 span {
+      color: #e88a68
+    }
+
+    .statement-aside {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #b7bbb1
+    }
+
+    .statement-aside a {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 18px;
+      color: var(--paper);
+      border-bottom: 1px solid #72776e;
+      padding-bottom: 7px
+    }
+
+    .process {
+      margin-bottom: 90px
+    }
+
+    .process-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 24px
+    }
+
+    .process-head h2,
+    .work-head h2 {
+      font: 500 38px/.98 var(--display);
+      letter-spacing: -.065em;
+      margin: 13px 0 0
+    }
+
+    .process-grid {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr)
+    }
+
+    .step {
+      padding: 22px 22px 12px 0;
+      border-right: 1px solid var(--line);
+      min-height: 170px
+    }
+
+    .step:not(:first-child) {
+      padding-left: 22px
+    }
+
+    .step:last-child {
+      border-right: 0
+    }
+
+    .step-num {
+      font: 11px var(--mono);
+      color: var(--orange)
+    }
+
+    .step h3 {
+      font: 600 17px var(--display);
+      letter-spacing: -.04em;
+      margin: 24px 0 9px
+    }
+
+    .step p {
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 220px;
+      margin: 0
+    }
+
+    .work {
+      margin-bottom: 90px
+    }
+
+    .work-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      margin-bottom: 25px
+    }
+
+    .work-note {
+      font-size: 12px;
+      color: var(--muted);
+      max-width: 230px;
+      line-height: 1.6
+    }
+
+    .work-panel {
+      background: var(--blue);
+      border: 1px solid #c8d3d5;
+      border-radius: 5px;
+      min-height: 235px;
+      padding: 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 30px;
+      overflow: hidden
+    }
+
+    .work-panel h3 {
+      font: 500 clamp(27px, 4vw, 43px)/1.04 var(--display);
+      letter-spacing: -.06em;
+      max-width: 540px;
+      margin: 0
+    }
+
+    .work-panel p {
+      font-size: 12px;
+      color: #626d6e;
+      line-height: 1.6;
+      max-width: 400px
+    }
+
+    .work-stamp {
+      flex: 0 0 130px;
+      width: 130px;
+      height: 130px;
+      border: 1px solid #aebfc1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      font: 10px/1.5 var(--mono);
+      text-transform: uppercase;
+      transform: rotate(-12deg);
+      color: #506367
+    }
+
+    a.nav-cta svg{
+      height: 24px;
+    }
+
+    .contact {
+      border-top: 1px solid var(--line);
+      padding: 60px 0 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px
+    }
+
+    .contact h2 {
+      font: 500 clamp(36px, 5vw, 58px)/.98 var(--display);
+      letter-spacing: -.07em;
+      margin: 15px 0
+    }
+
+    .contact-copy {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 430px
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 12px
+    }
+
+    .contact-links a {
+      font: 500 15px var(--display);
+      border-bottom: 1px solid var(--line);
+      padding: 0 0 9px;
+      width: min(100%, 360px);
+      display: flex;
+      justify-content: space-between
+    }
+
+    .contact-links a svg{
+      height: 24px;
+    
+    }
+
+    .contact-links a:hover {
+      color: var(--orange);
+      border-color: var(--orange)
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 28px;
+      display: flex;
+      justify-content: space-between;
+      font: 10px var(--mono);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .05em
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .7s ease, transform .7s ease
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none
+    }
+
+    @media(max-width:800px) {
+      .shell {
+        width: min(100% - 40px, 600px)
+      }
+
+      .nav {
+        gap: 15px
+      }
+
+      .nav a:not(.nav-cta) {
+        display: none
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 65px 0 48px
+      }
+
+      .hero-side {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+        padding: 18px 0 0
+      }
+
+      .hero-side p {
+        max-width: 430px
+      }
+
+      .services {
+        grid-template-columns: 1fr;
+        margin-bottom: 65px
+      }
+
+      .service {
+        min-height: 315px
+      }
+
+      .service h2 {
+        margin-top: 42px
+      }
+
+      .statement {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 40px 28px;
+        margin-bottom: 65px
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .step {
+        border-bottom: 1px solid var(--line);
+        min-height: 150px
+      }
+
+      .step:nth-child(2) {
+        border-right: 0
+      }
+
+      .step:nth-child(3) {
+        padding-left: 0
+      }
+
+      .step:nth-child(3),
+      .step:nth-child(4) {
+        border-bottom: 0
+      }
+
+      .work-panel {
+        align-items: flex-start
+      }
+
+      .work-stamp {
+        width: 95px;
+        height: 95px;
+        flex-basis: 95px;
+        font-size: 8px
+      }
+
+      .contact {
+        grid-template-columns: 1fr;
+        padding: 48px 0
+      }
+
+      .contact-links {
+        margin-top: 10px
+      }
+    }
+
+    @media(max-width:480px) {
+      .shell {
+        width: calc(100% - 32px)
+      }
+
+      .topbar {
+        height: 66px
+      }
+
+      .nav-cta {
+        padding: 9px 12px;
+        font-size: 11px
+      }
+
+      .hero {
+        padding-top: 52px
+      }
+
+      h1 {
+        font-size: 54px
+      }
+
+      .section-intro {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px
+      }
+
+      .service {
+        padding: 22px;
+        min-height: 320px
+      }
+
+      .process-head,
+      .work-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px
+      }
+
+      .process-head h2,
+      .work-head h2 {
+        font-size: 34px
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr
+      }
+
+      .step,
+      .step:not(:first-child) {
+        padding: 18px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        min-height: 0
+      }
+
+      .step h3 {
+        margin: 13px 0 6px
+      }
+
+      .step:last-child {
+        border-bottom: 0
+      }
+
+      .work-panel {
+        padding: 25px;
+        flex-direction: column
+      }
+
+      .work-stamp {
+        align-self: flex-end
+      }
+
+      .statement {
+        padding: 34px 23px
+      }
+
+      .statement h2 {
+        font-size: 36px
+      }
+
+      footer {
+        gap: 15px;
+        flex-direction: column
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#top" aria-label="KB home"><span class="brand-mark"><img
+          src="./Minimal White Five-Petal Flower Logo.png" alt=""></span></a>
+    <nav class="nav" aria-label="Main navigation"><a href="#services">Services</a><a href="#process">Approach</a><a
+        href="#work">Work</a><a class="nav-cta" href="#contact">Start a project <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"></path></svg></a></nav>
+  </header>
+  <main id="top" class="shell">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Your Shopify Growth partner</div>
+        <h1>Make your store<br>work as hard as<br><em>your brand.</em></h1>
+        <p class="hero-copy">Thoughtful ecommerce design, dependable Shopify development and ongoing store support —
+          bringing the customer experience and the business goals together.</p>
+      </div>
+      <aside class="hero-side">
+        <div class="availability"><span class="pulse"></span> Available for select projects</div>
+        <p>For founders and growing brands who want a store that feels considered, works smoothly and is ready to grow.
+        </p>
+        <div class="coming"><span class="blink"></span> Full website coming soon</div>
+      </aside>
+    </section>
+
+    <div class="section-intro"><span class="kicker">01 / What I can help with</span>
+      <p>Choose the support your store needs right now.</p>
+    </div>
+    <section id="services" class="services">
+      <article class="service reveal">
+        <div class="service-top"><span class="number">01 — DESIGN</span><span class="service-icon"><svg
+              viewBox="0 0 24 24">
+              <path d="M4 19.5 9 18l10-10-3-3L6 15l-2 4.5Z" />
+              <path d="m14.5 6.5 3 3M4 4h6M4 8h3M14 20h6" />
+            </svg></span></div>
+        <h2>Design that earns attention.</h2>
+        <p>Clear, distinctive storefront experiences that build trust, communicate value and make it easier for
+          customers to buy.</p>
+        <div class="tags"><span>UI / UX</span><span>Figma to Shopify</span><span>Store
+            redesign</span><span>Mobile-first</span></div>
+        <div class="service-foot"><span>Explore design</span><span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"></path></svg></span></div>
+      </article>
+      <article class="service reveal">
+        <div class="service-top"><span class="number">02 — DEVELOPMENT</span><span class="service-icon"><svg
+              viewBox="0 0 24 24">
+              <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+            </svg></span></div>
+        <h2>Development built to last.</h2>
+        <p>Flexible Shopify builds and custom theme work, made responsive, maintainable and aligned with how your
+          business operates.</p>
+        <div class="tags"><span>Shopify 2.0</span><span>Liquid</span><span>Custom sections</span><span>Speed</span>
+        </div>
+        <div class="service-foot"><span>Explore development</span><span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"></path></svg></span></div>
+      </article>
+      <article class="service reveal">
+        <div class="service-top"><span class="number">03 — MANAGEMENT</span><span class="service-icon"><svg
+              viewBox="0 0 24 24">
+              <path d="M4 19V5m0 14h16M7 15l4-4 3 2 6-7" />
+              <path d="M16 6h4v4" />
+            </svg></span></div>
+        <h2>Support beyond launch.</h2>
+        <p>Practical, ongoing store management to keep your products, customer journey and day-to-day operations moving
+          forward.</p>
+        <div class="tags"><span>Store updates</span><span>Product setup</span><span>Apps &
+            integrations</span><span>Optimization</span></div>
+        <div class="service-foot"><span>Explore management</span><span class="arrow"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"></path></svg></span></div>
+      </article>
+    </section>
+
+    <section class="statement reveal">
+      <div>
+        <div class="kicker">A better way to build ecommerce</div>
+        <h2>A good-looking store is a start. A <span>thoughtful shopping experience</span> is what makes it work.</h2>
+      </div>
+      <div class="statement-aside">Every decision has a job: make the brand clearer, the journey simpler or the store
+        easier to manage. No unnecessary complexity. Just considered work with a clear purpose.<br><a
+          href="#contact">Let's talk about your store <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"></path></svg></a></div>
+    </section>
+
+    <section id="process" class="process">
+      <div class="process-head">
+        <div>
+          <div class="kicker">02 / The approach</div>
+          <h2>Clear thinking. Careful execution.</h2>
+        </div>
+        <p class="work-note">A collaborative process with practical milestones and no guesswork.</p>
+      </div>
+      <div class="process-grid">
+        <article class="step reveal"><span class="step-num">01 / DISCOVER</span>
+          <h3>Understand the business</h3>
+          <p>Goals, customers, products and the friction points worth solving.</p>
+        </article>
+        <article class="step reveal"><span class="step-num">02 / PLAN</span>
+          <h3>Shape the experience</h3>
+          <p>Agree on structure, priorities, creative direction and scope.</p>
+        </article>
+        <article class="step reveal"><span class="step-num">03 / BUILD</span>
+          <h3>Design and develop</h3>
+          <p>Bring the experience to life, test key journeys and refine the details.</p>
+        </article>
+        <article class="step reveal"><span class="step-num">04 / SUPPORT</span>
+          <h3>Launch and improve</h3>
+          <p>Make the handover clear and keep improving where it matters.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="work" class="work">
+      <div class="work-head">
+        <div>
+          <div class="kicker">03 / Selected capabilities</div>
+          <h2>More than a storefront.</h2>
+        </div>
+        <p class="work-note">From the first impression to the details customers never have to think about.</p>
+      </div>
+      <div class="work-panel reveal">
+        <div>
+          <h3>One connected experience, from homepage to checkout.</h3>
+          <p>Brand-led layouts · Product discovery · Conversion-focused product pages · Responsive theme development ·
+            App integrations · Store operations</p>
+        </div>
+        <div class="work-stamp">DESIGN<br>WITH PURPOSE<br></div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div>
+        <div class="kicker">04 / Have a project in mind?</div>
+        <h2>Let's make your<br>Shopify store better.</h2>
+        <p class="contact-copy">Share a little about your brand, what you are building and where you need support. I'll
+          get back to you to discuss the right next step.</p>
+      </div>
+      <div class="contact-links">
+        <!-- Replace the email and profile links below with your preferred contact details. -->
+        <a href="mailto:orientalworkplace@proton.me?subject=Shopify%20project%20enquiry">Email about a project
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"></path></svg></a>
+        <a href="https://www.upwork.com/freelancers/~01eb2a826ff52f058c" target="_blank" rel="noopener">Connect on Upwork
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"></path></svg></a>
+        <a href="https://www.linkedin.com/in/khadijah-batool-30060743b/" target="_blank" rel="noopener">Connect on
+          LinkedIn <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"></path></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="shell"><span>© <span id="year"></span> KB </span><span>Design · Development ·
+      Management</span><a href="#top">Back to top ↑</a></footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
